@@ -14,6 +14,7 @@ import AdminUsersPage from "./pages/AdminUsersPage";
 import ProtecteRoute from "./ProtectedRoute";
 import { TaskProvider } from "./context/TasksContext";
 import Navbar from "./components/Navbar";
+import AvisoServidor from "./components/AvisoServidor";
 import { NotificationsProvider } from "./context/NotificationsContext";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <NotificationsProvider>
           <BrowserRouter>
             <Navbar />
+            <AvisoServidor />
             <main className="container mx-auto px-10 pt-16">
               <Routes>
                 <Route path="/" element={<HomePage />} />
