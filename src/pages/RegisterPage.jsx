@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { useAuth } from '../context/AuhtContext';
+import { useAuth } from '../context/AuthContext';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -41,7 +41,7 @@ function RegisterPage() {
                     <input type="email" {...register("email", { required: true })}
                         className={ `w-full border bg-zinc-700  text-white px-4 py-6 rounded-md my-2
                         ${errors.email && "border-red-500 text-red-500 placeholder-red-500"} ` }
-                        placeholder={errors.email ? 'Se requiere un correo electronico' : 'Correo electronico'}
+                        placeholder={errors.email ? 'Se requiere un correo electrónico' : 'Correo electrónico'}
                     />
                 
                     <div className="relative group">
@@ -62,7 +62,7 @@ function RegisterPage() {
                     <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'  >Registrarse</button>
                 </form>
                 <p className="text-zinc-500 flex gap-x-1 justify-center">
-                    Ya tienes una cuenta?
+                    ¿Ya tienes una cuenta?
                     <Link to='/login' className="text-sky-500 hover:text-sky-700">Inicia sesión</Link>
                 </p>
             </div>

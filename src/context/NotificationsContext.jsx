@@ -4,7 +4,7 @@ import {
   getAdminNotificationsRequest,
   markNotificationAsReadRequest,
 } from "../api/tasks";
-import { useAuth } from "./AuhtContext";
+import { useAuth } from "./AuthContext";
 
 const NotificationsContext = createContext();
 

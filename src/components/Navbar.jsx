@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuhtContext";
+import { useAuth } from "../context/AuthContext";
 import {
   ChevronDown,
   ChevronUp,

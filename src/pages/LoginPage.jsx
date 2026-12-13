@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { useAuth } from "../context/AuhtContext";
+import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
@@ -31,12 +31,12 @@ function LoginPage () {
           ))
         }
 
-        <h1 className="text-2xl font-bold my-2">Iniciar Sesion</h1>
+        <h1 className="text-2xl font-bold my-2">Iniciar sesión</h1>
         <form onSubmit={onSubmits}>
           <input type="email" {...register("email", { required: true })}
             className={`w-full border bg-zinc-700  text-white px-4 py-6 rounded-md my-2
             ${errors.email && "border-red-500 text-red-500 placeholder-red-500"} `}
-            placeholder={errors.email ? 'Se requiere un correo electronico' : 'Correo electronico'}
+            placeholder={errors.email ? 'Se requiere un correo electrónico' : 'Correo electrónico'}
           />
 
           <div className="relative">
@@ -55,11 +55,11 @@ function LoginPage () {
             </button>
           </div>
 
-          <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'>Iniciar Sesion</button>
+          <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'>Iniciar sesión</button>
         </form>
         <p className="text-zinc-500 flex gap-x-1 justify-center">
-          No tienes una cuenta? 
-          <Link to='/register' className="text-sky-500 hover:text-sky-700"> Registrate </Link>
+          ¿No tienes una cuenta?
+          <Link to='/register' className="text-sky-500 hover:text-sky-700">Regístrate</Link>
         </p>
       </div>
     </div>

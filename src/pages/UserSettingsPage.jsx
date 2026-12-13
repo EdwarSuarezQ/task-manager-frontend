@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "../context/AuhtContext";
+import { useAuth } from "../context/AuthContext";
 import {
   updateProfileRequest,
   changePasswordRequest,
