@@ -55,7 +55,7 @@ function LoginPage () {
             </button>
           </div>
 
-          <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'>Iniciar sesión</button>
+          <button type="submit" className='w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-4 rounded-md my-2 transition-colors'>Iniciar sesión</button>
         </form>
         <p className="text-zinc-500 flex gap-x-1 justify-center">
           ¿No tienes una cuenta?

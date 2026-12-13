@@ -59,7 +59,7 @@ function RegisterPage() {
                         </button>
                     </div>
 
-                    <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'  >Registrarse</button>
+                    <button type="submit" className='w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-4 rounded-md my-2 transition-colors'>Registrarse</button>
                 </form>
                 <p className="text-zinc-500 flex gap-x-1 justify-center">
                     ¿Ya tienes una cuenta?
