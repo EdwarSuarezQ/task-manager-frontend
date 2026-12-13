@@ -7,7 +7,6 @@ import {
   changeUserRoleRequest,
 } from "../api/auth";
 import {
-  MoreVertical,
   UserX,
   UserCheck,
   Trash2,

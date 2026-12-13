@@ -24,8 +24,7 @@ dayjs.locale("es");
 
 function Navbar() {
   const { isAuthenticated, logout, user } = useAuth();
-  const { notifications, summary, unviewedCount, markAllAsViewed, markAsRead } =
-    useNotifications();
+  const { notifications, unviewedCount, markAsRead } = useNotifications();
   const location = useLocation();
   const navigate = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -119,7 +118,7 @@ function Navbar() {
 
     try {
       return dayjs.utc(dateString).fromNow();
-    } catch (error) {
+    } catch {
       return "";
     }
   };

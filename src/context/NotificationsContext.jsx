@@ -66,11 +66,6 @@ export function NotificationsProvider({ children }) {
     }
   };
 
-  const markAllAsViewed = async () => {
-    // Implementar si se agrega endpoint para marcar todas
-    // Por ahora podríamos iterar, pero mejor solo implementar la individual
-  };
-
   useEffect(() => {
     if (!isAuthenticated) {
       setNotifications([]);
