@@ -4,7 +4,7 @@ import {
   getAdminNotificationsRequest,
   markNotificationAsReadRequest,
 } from "../api/tasks";
-import { useAuth } from "./AuhtContext";
+import { useAuth } from "./AuthContext";
 
 const NotificationsContext = createContext();
 
@@ -64,11 +64,6 @@ export function NotificationsProvider({ children }) {
     } catch (error) {
       console.error("Error al marcar notificación como leída:", error);
     }
-  };
-
-  const markAllAsViewed = async () => {
-    // Implementar si se agrega endpoint para marcar todas
-    // Por ahora podríamos iterar, pero mejor solo implementar la individual
   };
 
   useEffect(() => {

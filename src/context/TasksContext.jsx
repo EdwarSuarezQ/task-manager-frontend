@@ -6,7 +6,7 @@ import {
   getTaskRequest,
   updateTaskRequest,
 } from "../api/tasks";
-import { useAuth } from "./AuhtContext";
+import { useAuth } from "./AuthContext";
 
 const TasksContext = createContext();
 
@@ -35,7 +35,7 @@ export function TaskProvider({ children }) {
       const res = await deleteTaskRequest(id);
       if (res.status === 204) setTasks(tasks.filter((task) => task._id !== id));
     } catch (error) {
-
+      console.error(error);
     }
   };
 
@@ -44,7 +44,7 @@ export function TaskProvider({ children }) {
       const res = await getTasksRequest();
       setTasks(res.data);
     } catch (error) {
-
+      console.error(error);
     }
   };
 
@@ -53,7 +53,7 @@ export function TaskProvider({ children }) {
       const res = await getTaskRequest(id);
       return res.data;
     } catch (error) {
-
+      console.error(error);
     }
   };
 
@@ -64,7 +64,7 @@ export function TaskProvider({ children }) {
         prevTasks.map((t) => (t._id === id ? res.data : t))
       );
     } catch (error) {
-
+      console.error(error);
     }
   };
 

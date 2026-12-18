@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 dayjs.extend(utc);
 
-function TaskFromPage() {
+function TaskFormPage() {
   const {
     register,
     handleSubmit,
@@ -131,4 +131,4 @@ function TaskFromPage() {
   );
 }
 
-export default TaskFromPage;
+export default TaskFormPage;

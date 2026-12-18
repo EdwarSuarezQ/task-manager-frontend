@@ -7,6 +7,11 @@ import {
 } from "../api/auth.js";
 import Cookies from "js-cookie";
 
+const CREDENCIALES_DEMO = {
+  email: import.meta.env.VITE_DEMO_EMAIL || "demo@tareas.com",
+  password: import.meta.env.VITE_DEMO_PASSWORD || "demo123",
+};
+
 export const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -48,6 +53,8 @@ export const AuthProvider = ({ children }) => {
       setErrors([error.response?.data?.message || "Error al iniciar sesión"]);
     }
   };
+
+  const signinDemo = () => signin(CREDENCIALES_DEMO);
 
   const logout = () => {
     logoutRequest();
@@ -104,6 +111,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         signup,
         signin,
+        signinDemo,
         logout,
         loading,
         user,

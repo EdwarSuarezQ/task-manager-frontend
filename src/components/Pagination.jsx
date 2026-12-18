@@ -1,4 +1,3 @@
-import React from "react";
 
 /**
  * Componente de paginación reutilizable para TaskManager

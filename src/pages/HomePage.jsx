@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuhtContext";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useTasks } from "../context/TasksContext";
 import {
   CheckCircle2,
@@ -10,10 +10,103 @@ import {
   ListTodo,
   TrendingUp,
   Calendar,
+  BellRing,
+  ShieldCheck,
 } from "lucide-react";
 
+function Portada() {
+  const { signinDemo, errors, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [entrandoDemo, setEntrandoDemo] = useState(false);
+
+  useEffect(() => {
+    if (isAuthenticated) navigate("/tasks");
+  }, [isAuthenticated, navigate]);
+
+  const entrarComoDemo = async () => {
+    setEntrandoDemo(true);
+    await signinDemo();
+    setEntrandoDemo(false);
+  };
+
+  const ventajas = [
+    {
+      icon: ListTodo,
+      titulo: "Organiza tus tareas",
+      texto: "Crea, edita y marca tareas como completadas.",
+    },
+    {
+      icon: BellRing,
+      titulo: "Recordatorios",
+      texto: "Avisos de tareas vencidas, de hoy y de mañana.",
+    },
+    {
+      icon: ShieldCheck,
+      titulo: "Tus datos, solo tuyos",
+      texto: "Cada cuenta ve únicamente sus propias tareas.",
+    },
+  ];
+
+  return (
+    <section className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center text-center py-12">
+      <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4">
+        Gestor de Tareas
+      </h1>
+      <p className="text-zinc-400 text-lg max-w-xl mb-8">
+        Planifica tu día, sigue tu progreso y no se te pase ninguna fecha de
+        entrega.
+      </p>
+
+      {errors.map((error, i) => (
+        <div
+          key={i}
+          className="bg-red-500 text-white p-3 rounded-md mb-4 w-full max-w-md"
+        >
+          {error}
+        </div>
+      ))}
+
+      <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md sm:max-w-none sm:justify-center">
+        <Link
+          to="/login"
+          className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-md transition-colors"
+        >
+          Iniciar sesión
+        </Link>
+        <Link
+          to="/register"
+          className="px-6 py-3 border border-zinc-500 hover:border-zinc-300 text-zinc-200 hover:text-white rounded-md transition-colors"
+        >
+          Registrarse
+        </Link>
+        <button
+          type="button"
+          onClick={entrarComoDemo}
+          disabled={entrandoDemo}
+          className="px-6 py-3 bg-zinc-700 hover:bg-zinc-600 text-white rounded-md transition-colors disabled:opacity-60"
+        >
+          {entrandoDemo ? "Entrando…" : "Entrar como demo"}
+        </button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3 mt-12 w-full max-w-4xl">
+        {ventajas.map(({ icon: Icon, titulo, texto }) => (
+          <div
+            key={titulo}
+            className="bg-zinc-800 border border-zinc-700 rounded-lg p-6 text-left"
+          >
+            <Icon className="text-blue-400 mb-3" size={28} />
+            <h2 className="text-white font-semibold mb-1">{titulo}</h2>
+            <p className="text-zinc-400 text-sm">{texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
-  const { user } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
   const { tasks } = useTasks();
   const [stats, setStats] = useState({
     total: 0,
@@ -94,6 +187,9 @@ function HomePage() {
       bgColor: "bg-red-500/10",
     },
   ];
+
+  if (loading) return null;
+  if (!isAuthenticated) return <Portada />;
 
   return (
     <div className="min-h-[calc(100vh-100px)] px-4 sm:px-6 lg:px-8 py-8">

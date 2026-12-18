@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "./context/AuhtContext";
+import { useAuth } from "./context/AuthContext";
 
 function ProtecteRoute() {
   const { loading, isAuthenticated } = useAuth();

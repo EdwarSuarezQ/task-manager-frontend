@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuhtContext";
+import { useAuth } from "../context/AuthContext";
 import {
   ChevronDown,
   ChevronUp,
@@ -11,6 +11,8 @@ import {
   CheckSquare,
   Shield,
   Bell,
+  Menu,
+  X,
 } from "lucide-react";
 import { useNotifications } from "../context/NotificationsContext";
 
@@ -24,12 +26,12 @@ dayjs.locale("es");
 
 function Navbar() {
   const { isAuthenticated, logout, user } = useAuth();
-  const { notifications, summary, unviewedCount, markAllAsViewed, markAsRead } =
-    useNotifications();
+  const { notifications, unviewedCount, markAsRead } = useNotifications();
   const location = useLocation();
   const navigate = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [notiAbierto, setNotiAbierto] = useState(false);
+  const [menuMovil, setMenuMovil] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef(null);
   const notiRef = useRef(null);
@@ -101,6 +103,7 @@ function Navbar() {
   useEffect(() => {
     setMenuAbierto(false);
     setNotiAbierto(false);
+    setMenuMovil(false);
   }, [location]);
 
   const formatNotificationDate = (dateString) => {
@@ -119,7 +122,7 @@ function Navbar() {
 
     try {
       return dayjs.utc(dateString).fromNow();
-    } catch (error) {
+    } catch {
       return "";
     }
   };
@@ -149,7 +152,7 @@ function Navbar() {
         <div className="flex justify-between items-center h-16">
           <Link
             to="/"
-            className="text-xl sm:text-2xl font-bold text-white hover:text-gray-200 transition-colors truncate max-w-[180px] sm:max-w-none"
+            className="text-lg sm:text-2xl font-bold text-white hover:text-gray-200 transition-colors whitespace-nowrap"
           >
             Gestor de Tareas
           </Link>
@@ -378,27 +381,57 @@ function Navbar() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
-                {rutaActual !== "/login" && (
-                  <Link
-                    to="/login"
-                    className="px-4 py-2 text-gray-200 hover:text-white border border-gray-500 hover:border-gray-400 rounded-md transition-all duration-200"
-                  >
-                    Iniciar Sesión
-                  </Link>
-                )}
-                {rutaActual !== "/register" && (
-                  <Link
-                    to="/register"
-                    className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200"
-                  >
-                    Registrarse
-                  </Link>
-                )}
-              </div>
+              <>
+                <div className="hidden sm:flex items-center gap-3">
+                  {rutaActual !== "/login" && (
+                    <Link
+                      to="/login"
+                      className="px-4 py-2 text-gray-200 hover:text-white border border-gray-500 hover:border-gray-400 rounded-md transition-all duration-200"
+                    >
+                      Iniciar sesión
+                    </Link>
+                  )}
+                  {rutaActual !== "/register" && (
+                    <Link
+                      to="/register"
+                      className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200"
+                    >
+                      Registrarse
+                    </Link>
+                  )}
+                </div>
+                <button
+                  onClick={() => setMenuMovil(!menuMovil)}
+                  className="sm:hidden p-2 text-gray-200 hover:text-white rounded-md"
+                  aria-label={menuMovil ? "Cerrar menú" : "Abrir menú"}
+                  aria-expanded={menuMovil}
+                >
+                  {menuMovil ? <X size={24} /> : <Menu size={24} />}
+                </button>
+              </>
             )}
           </div>
         </div>
+        {!isAuthenticated && menuMovil && (
+          <div className="sm:hidden flex flex-col gap-2 pb-4">
+            {rutaActual !== "/login" && (
+              <Link
+                to="/login"
+                className="px-4 py-3 text-center text-gray-200 border border-gray-500 rounded-md hover:text-white hover:border-gray-400 transition-all duration-200"
+              >
+                Iniciar sesión
+              </Link>
+            )}
+            {rutaActual !== "/register" && (
+              <Link
+                to="/register"
+                className="px-4 py-3 text-center bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200"
+              >
+                Registrarse
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );

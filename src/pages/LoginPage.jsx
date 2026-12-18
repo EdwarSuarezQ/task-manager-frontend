@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { useAuth } from "../context/AuhtContext";
+import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
@@ -7,7 +7,8 @@ import { Eye, EyeOff } from "lucide-react";
 function LoginPage () {
 
   const { register, handleSubmit, formState: { errors } } = useForm();
-  const { signin, errors: signinErrors, isAuthenticated } = useAuth();
+  const { signin, signinDemo, errors: signinErrors, isAuthenticated } = useAuth();
+  const [entrandoDemo, setEntrandoDemo] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
@@ -15,6 +16,12 @@ function LoginPage () {
   const onSubmits = handleSubmit((data) => {
     signin(data);
   })
+
+  const entrarComoDemo = async () => {
+    setEntrandoDemo(true);
+    await signinDemo();
+    setEntrandoDemo(false);
+  }
 
   useEffect(() => {
     if(isAuthenticated) navigate('/tasks');
@@ -31,12 +38,12 @@ function LoginPage () {
           ))
         }
 
-        <h1 className="text-2xl font-bold my-2">Iniciar Sesion</h1>
+        <h1 className="text-2xl font-bold my-2">Iniciar sesión</h1>
         <form onSubmit={onSubmits}>
           <input type="email" {...register("email", { required: true })}
             className={`w-full border bg-zinc-700  text-white px-4 py-6 rounded-md my-2
             ${errors.email && "border-red-500 text-red-500 placeholder-red-500"} `}
-            placeholder={errors.email ? 'Se requiere un correo electronico' : 'Correo electronico'}
+            placeholder={errors.email ? 'Se requiere un correo electrónico' : 'Correo electrónico'}
           />
 
           <div className="relative">
@@ -55,11 +62,19 @@ function LoginPage () {
             </button>
           </div>
 
-          <button className='w-full hover:bg-zinc-900 text-white px-4 py-6 rounded-md my-2'>Iniciar Sesion</button>
+          <button type="submit" className='w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-4 rounded-md my-2 transition-colors'>Iniciar sesión</button>
         </form>
+        <button
+          type="button"
+          onClick={entrarComoDemo}
+          disabled={entrandoDemo}
+          className='w-full border border-zinc-500 hover:border-zinc-300 text-zinc-200 hover:text-white px-4 py-4 rounded-md mb-4 transition-colors disabled:opacity-60'
+        >
+          {entrandoDemo ? 'Entrando…' : 'Entrar como demo'}
+        </button>
         <p className="text-zinc-500 flex gap-x-1 justify-center">
-          No tienes una cuenta? 
-          <Link to='/register' className="text-sky-500 hover:text-sky-700"> Registrate </Link>
+          ¿No tienes una cuenta?
+          <Link to='/register' className="text-sky-500 hover:text-sky-700">Regístrate</Link>
         </p>
       </div>
     </div>
