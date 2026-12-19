@@ -2,15 +2,11 @@ import { createContext, useState, useContext, useEffect } from "react";
 import {
   registerRequest,
   loginRequest,
+  loginDemoRequest,
   verifyTokenRequest,
   logoutRequest,
 } from "../api/auth.js";
 import Cookies from "js-cookie";
-
-const CREDENCIALES_DEMO = {
-  email: import.meta.env.VITE_DEMO_EMAIL || "demo@tareas.com",
-  password: import.meta.env.VITE_DEMO_PASSWORD || "demo123",
-};
 
 export const AuthContext = createContext();
 
@@ -40,9 +36,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const signin = async (user) => {
+  const iniciarSesion = async (peticion) => {
     try {
-      const res = await loginRequest(user);
+      const res = await peticion();
       if (res.data.token) localStorage.setItem("token", res.data.token);
       setIsAuthenticated(true);
       setUser(res.data.user);
@@ -54,7 +50,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const signinDemo = () => signin(CREDENCIALES_DEMO);
+  const signin = (user) => iniciarSesion(() => loginRequest(user));
+
+  const signinDemo = () => iniciarSesion(loginDemoRequest);
 
   const logout = () => {
     logoutRequest();
