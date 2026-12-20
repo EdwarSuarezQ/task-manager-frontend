@@ -23,7 +23,9 @@ API: [task-manager-backend](https://github.com/EdwarSuarezQ/task-manager-backend
 | ![Panel principal](docs/panel.jpg) | ![Lista de tareas](docs/tareas.jpg) |
 
 <p align="center">
-  <img src="docs/movil.jpg" alt="Vista en móvil" width="260">
+  <img src="docs/movil.jpg" alt="Portada en móvil" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/movil-tareas.jpg" alt="Lista de tareas en móvil" width="260">
 </p>
 
 ## Funcionalidades
