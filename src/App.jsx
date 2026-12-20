@@ -25,7 +25,7 @@ function App() {
           <BrowserRouter>
             <Navbar />
             <AvisoServidor />
-            <main className="container mx-auto px-10 pt-16">
+            <main className="container mx-auto px-4 sm:px-10 pt-16">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />

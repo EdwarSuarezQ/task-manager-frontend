@@ -13,7 +13,7 @@ function TasksPage () {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {
           tasks.map((task) => (
             <TaskCard task={task} key={task._id}/> 

@@ -40,11 +40,8 @@ export function TaskCard({ task }) {
       <div>
         <header className="flex justify-between items-start gap-2 mb-2">
           <h1
-            className={`text-xl sm:text-2xl font-bold flex-1 ${
+            className={`text-xl sm:text-2xl font-bold flex-1 min-w-0 break-words ${
               task.completed ? "line-through text-green-400" : "text-white"
-            } ${
-              // En desktop usamos truncate, en mobile permitimos un poco más de espacio
-              "truncate sm:whitespace-normal sm:overflow-visible"
             }`}
           >
             {task.title}
@@ -53,7 +50,7 @@ export function TaskCard({ task }) {
             type="checkbox"
             checked={task.completed}
             onChange={toggleCompleted}
-            className="w-5 h-5 accent-green-600 cursor-pointer"
+            className="w-5 h-5 shrink-0 accent-green-600 cursor-pointer"
           />
         </header>
 
