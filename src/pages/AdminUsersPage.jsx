@@ -15,6 +15,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import Pagination from "../components/Pagination";
+import { EsqueletoUsuarios } from "../components/Esqueleto";
 
 function AdminUsersPage() {
   const { user } = useAuth();
@@ -282,13 +283,7 @@ function AdminUsersPage() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-96">
-        <div className="text-white text-xl">Cargando usuarios...</div>
-      </div>
-    );
-  }
+  if (loading && users.length === 0) return <EsqueletoUsuarios />;
 
   return (
     <div className="min-h-screen px-4 py-8">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { EsqueletoInicio } from "../components/Esqueleto";
 import { useTasks } from "../context/TasksContext";
 import {
   CheckCircle2,
@@ -107,7 +108,7 @@ function Portada() {
 
 function HomePage() {
   const { user, isAuthenticated, loading } = useAuth();
-  const { tasks } = useTasks();
+  const { tasks, cargandoTareas } = useTasks();
   const [stats, setStats] = useState({
     total: 0,
     completed: 0,
@@ -117,7 +118,7 @@ function HomePage() {
   });
 
   useEffect(() => {
-    if (tasks.length > 0) {
+    {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
@@ -188,8 +189,9 @@ function HomePage() {
     },
   ];
 
-  if (loading) return null;
+  if (loading) return localStorage.getItem("token") ? <EsqueletoInicio /> : null;
   if (!isAuthenticated) return <Portada />;
+  if (cargandoTareas) return <EsqueletoInicio />;
 
   return (
     <div className="min-h-[calc(100vh-100px)] px-4 sm:px-6 lg:px-8 py-8">

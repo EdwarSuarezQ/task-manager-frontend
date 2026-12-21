@@ -20,10 +20,16 @@ export const useTasks = () => {
 
 export function TaskProvider({ children }) {
   const [tasks, setTasks] = useState([]);
+  const [tareasCargadas, setTareasCargadas] = useState(false);
   const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    if (isAuthenticated) getTasks();
+    if (isAuthenticated) {
+      getTasks();
+    } else {
+      setTasks([]);
+      setTareasCargadas(false);
+    }
   }, [isAuthenticated]);
 
   const createTask = async (task) => {
@@ -45,6 +51,8 @@ export function TaskProvider({ children }) {
       setTasks(res.data);
     } catch (error) {
       console.error(error);
+    } finally {
+      setTareasCargadas(true);
     }
   };
 
@@ -72,6 +80,7 @@ export function TaskProvider({ children }) {
     <TasksContext.Provider
       value={{
         tasks,
+        cargandoTareas: !tareasCargadas,
         createTask,
         getTasks,
         deleteTask,

@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form";
 import { useTasks } from "../context/TasksContext";
 import { useNavigate, useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { EsqueletoFormulario } from "../components/Esqueleto";
 
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -17,6 +18,7 @@ function TaskFormPage() {
   const { createTask, getTask, updateTask } = useTasks();
   const navigate = useNavigate();
   const params = useParams();
+  const [cargando, setCargando] = useState(Boolean(params.id));
 
   const today = dayjs().format("YYYY-MM-DD");
   const currentTime = dayjs().format("HH:mm");
@@ -24,12 +26,17 @@ function TaskFormPage() {
   useEffect(() => {
     async function loadTask() {
       if (params.id) {
+        setCargando(true);
         const task = await getTask(params.id);
-        setValue("title", task.title);
-        setValue("description", task.description);
-        setValue("date", dayjs(task.date).utc().format("YYYY-MM-DD"));
-        setValue("time", dayjs(task.date).utc().format("HH:mm"));
+        if (task) {
+          setValue("title", task.title);
+          setValue("description", task.description);
+          setValue("date", dayjs(task.date).utc().format("YYYY-MM-DD"));
+          setValue("time", dayjs(task.date).utc().format("HH:mm"));
+        }
+        setCargando(false);
       } else {
+        setCargando(false);
         setValue("title", "");
         setValue("description", "");
         setValue("date", today);
@@ -60,7 +67,8 @@ function TaskFormPage() {
   return (
     <div className="flex h-[calc(100vh-100px)] items-center justify-center">
       <div className="bg-zinc-800 max-w-md p-10 rounded-md">
-        <form onSubmit={onSubmits}>
+        {cargando && <EsqueletoFormulario />}
+        <form onSubmit={onSubmits} className={cargando ? "hidden" : ""}>
           <label htmlFor="title">Título</label>
           <input
             id="title"
