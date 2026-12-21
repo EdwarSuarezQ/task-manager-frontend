@@ -22,10 +22,16 @@ API: [task-manager-backend](https://github.com/EdwarSuarezQ/task-manager-backend
 |---|---|
 | ![Panel principal](docs/panel.jpg) | ![Lista de tareas](docs/tareas.jpg) |
 
+| Carga con esqueletos |
+|---|
+| ![Esqueletos de carga en el panel principal](docs/esqueleto.jpg) |
+
 <p align="center">
   <img src="docs/movil.jpg" alt="Portada en móvil" width="260">
   &nbsp;&nbsp;
   <img src="docs/movil-tareas.jpg" alt="Lista de tareas en móvil" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/movil-esqueleto.jpg" alt="Esqueletos de carga en móvil" width="260">
 </p>
 
 ## Funcionalidades
@@ -37,6 +43,7 @@ API: [task-manager-backend](https://github.com/EdwarSuarezQ/task-manager-backend
 - **Perfil y configuración:** editar nombre y correo, cambiar la contraseña y eliminar la cuenta.
 - **Administración:** gestión de usuarios (bloquear, eliminar y cambiar rol) para administradores.
 - **Diseño adaptable:** menú hamburguesa en móvil.
+- **Esqueletos de carga:** mientras llegan los datos, el panel, la lista, el formulario, el detalle y la administración muestran bloques grises con la forma del contenido, en lugar de «No hay tareas» o contadores en 0.
 - **Servidor dormido:** si la API tarda más de 3 s en responder, aparece el aviso «Despertando el servidor…».
 
 ## Tecnologías
